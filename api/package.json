@@ -1,0 +1,8 @@
+{
+  "name": "kapampangan-translate-api",
+  "version": "1.0.0",
+  "description": "Kapampangan translation dictionary API for Vercel",
+  "engines": {
+    "node": "20.x"
+  }
+}

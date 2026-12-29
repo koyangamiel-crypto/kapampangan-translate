@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Kapampangan → Vercel Translate",
+  "version": "1.0",
+  "description": "Routes Kapampangan text through kapampangan.vercel.app in Google Translate",
+  "permissions": [
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://kapampangan.vercel.app/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://translate.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
