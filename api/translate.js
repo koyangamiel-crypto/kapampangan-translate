@@ -1,11 +1,22 @@
 // Kapampangan → English translation API for Vercel
+// Dictionary: 15,000+ entries from kapampangan.vercel.app (Samson 2011)
 const dictionary = require("./dict.json");
 
-// Strip punctuation and lowercase for lookup
-function lookup(word) {
-  const clean = word.toLowerCase().replace(/[.,!?;:"'()\-–—]/g, "");
-  if (!clean) return null;
-  return dictionary[clean] || null;
+// Normalize: lowercase, strip diacritics, strip punctuation (matches dict keys)
+function norm(s) {
+  return s
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[.,!?:;"'()[\]{}…]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function lookup(phrase) {
+  const k = norm(phrase);
+  if (!k) return null;
+  return dictionary[k] || null;
 }
 
 export const config = {
@@ -22,13 +33,13 @@ export default function handler(req, res) {
     return res.status(400).json({ error: "Missing 'text'" });
   }
 
-  // 1) Whole-phrase lookup
+  // 1) Whole-phrase lookup (handles multi-word entries too)
   const whole = lookup(text);
   if (whole) {
     return res.status(200).json({ translatedText: whole });
   }
 
-  // 2) Word-by-word: translate every word we know, keep the rest as-is
+  // 2) Word-by-word: translate every known word, keep the rest as-is
   const words = text.split(/\s+/);
   const parts = words.map((w) => lookup(w) || w);
   const anyFound = words.some((w) => lookup(w));
