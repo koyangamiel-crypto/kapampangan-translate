@@ -21,7 +21,7 @@ function isKapampanganSource() {
   // Fallback: the selected source-language chip has data-language-code="pam"
   // and Google's "selected" state class (auswjd).
   const btn = document.querySelector(
-    'button[data-language-code="pam"].VfPpkd-AznF2e-VfPpkd-AznF2e-OWXEXe-auswjd'
+    'button[data-language-code="pam"].VfPpkd-AznF2e-OWXEXe-auswjd'
   );
   return !!btn;
 }
