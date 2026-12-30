@@ -4,7 +4,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   const { text, source, target } = message;
 
-  fetch("https://kapampangan.vercel.app/api/translate", {
+  fetch("https://kamptranslate.vercel.app/api/translate", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

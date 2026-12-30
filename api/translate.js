@@ -1,43 +1,33 @@
-import type { NextApiRequest, NextApiResponse } from "next";
+// Kapampangan → English translation API for Vercel
+const dictionary = require("./dict.json");
 
-// Load the dictionary
-import dictionary from "./dict.json";
-
-// Helper: case‑insensitive lookup
-function translateWord(word: string): string | undefined {
+// Helper: case-insensitive lookup
+function translateWord(word) {
   const key = word.toLowerCase();
   return dictionary[key];
 }
 
-type RequestBody = {
-  text: string;
-  source: string; // e.g. "pam"
-  target: string; // e.g. "en"
-};
-
 export const config = {
-  api: { bodyParser: true }, // needed for JSON body
+  api: { bodyParser: true },
 };
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
+export default function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "POST required" });
   }
 
-  const { text, source, target } = req.body as RequestBody;
+  const { text, source, target } = req.body || {};
   if (!text) {
     return res.status(400).json({ error: "Missing 'text'" });
   }
 
-  // ── Wire the dictionary lookup ──
+  // Dictionary lookup
   const translation = translateWord(text);
   if (translation) {
     res.status(200).json({ translatedText: translation });
   } else {
-    // Fallback: echo the original text with a prefix indicating not found
     res.status(200).json({
       translatedText: `🗣️ ${text} (not in dictionary)`,
     });
   }
-  // ───────────────────────────────────────────────────────────────────────
 }
